@@ -1,12 +1,24 @@
 import { ExternalLink, ChevronDown, ChevronUp } from 'lucide-react'
 import { GithubIcon } from './icons'
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 
 export default function ProjectCard({ p }) {
   const [isExpanded, setIsExpanded] = useState(false)
+  const cardRef = useRef(null)
+
+  const handleMouseMove = (e) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    cardRef.current.style.setProperty('--mouse-x', `${x}px`);
+    cardRef.current.style.setProperty('--mouse-y', `${y}px`);
+  }
 
   return (
     <article 
+      ref={cardRef}
+      onMouseMove={handleMouseMove}
       className={`project-card ${p.featured ? 'project-card--featured' : ''}`}
       onClick={() => p.id !== 'fintrack' && setIsExpanded(!isExpanded)}
     >

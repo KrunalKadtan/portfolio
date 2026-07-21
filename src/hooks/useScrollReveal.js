@@ -11,8 +11,8 @@ export function useScrollReveal(options = { threshold: 0.15 }) {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('reveal--visible')
-          // Stop observing once revealed
-          observer.unobserve(entry.target)
+        } else {
+          entry.target.classList.remove('reveal--visible')
         }
       })
     }, options)

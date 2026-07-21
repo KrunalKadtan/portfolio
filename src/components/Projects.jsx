@@ -1,11 +1,29 @@
 import ProjectCard from './ProjectCard'
 import { projects } from '../data/content'
 import Reveal from './Reveal'
+import { useEffect, useRef } from 'react'
 import './Projects.css'
 
 export default function Projects() {
-  // Sort projects by year descending
   const sortedProjects = [...projects].sort((a, b) => b.year - a.year);
+  const containerRef = useRef(null)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!containerRef.current) return;
+      const rect = containerRef.current.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+      
+      let progress = (windowHeight / 2 - rect.top) / rect.height;
+      progress = Math.max(0, Math.min(1, progress));
+      
+      containerRef.current.style.setProperty('--scroll-progress', progress);
+    };
+    
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
     <section id="work" className="projects">
@@ -17,7 +35,7 @@ export default function Projects() {
         </p>
       </Reveal>
 
-      <div className="projects__timeline-container">
+      <div className="projects__timeline-container" ref={containerRef}>
         {/* Central Circuit Line */}
         <div className="projects__timeline-bus"></div>
 
