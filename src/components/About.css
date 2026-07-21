@@ -327,10 +327,27 @@
    Responsive
    ========================================================================== */
 @media (max-width: 768px) {
+  .about {
+    padding: 80px 16px;
+  }
+
   .about__grid {
     grid-template-columns: 1fr;
   }
   
+  .about__record {
+    padding: 16px;
+  }
+
+  .about__record-row {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .about__record-key {
+    width: auto;
+  }
+
   .about__skills-row {
     grid-template-columns: 1fr;
   }

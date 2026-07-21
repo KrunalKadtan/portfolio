@@ -19,7 +19,7 @@ export default function Nav() {
   return (
     <nav className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
       <a href="#top" className="nav__mark">
-        <span className="nav__mark-user">root@krunal.dev</span>
+        <span className="nav__mark-user"><span className="hide-on-mobile">root@</span>krunal<span className="hide-on-mobile">.dev</span></span>
         <span className="nav__mark-path">:~#</span>
       </a>
       <div className="nav__links">

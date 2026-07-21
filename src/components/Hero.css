@@ -15,6 +15,7 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--panel-border);
+  border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
 }
@@ -204,8 +205,35 @@
 }
 
 @media (max-width: 560px) {
+  .hero {
+    padding: 100px 16px 60px;
+  }
+  .hero__sys-bar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+  }
+  .hero__sys-label, .hero__sys-status {
+    font-size: 9px;
+  }
+  .hero__terminal-body {
+    padding: 20px 16px;
+  }
   .hero__log-line {
     flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .hero__name {
+    font-size: 28px;
+  }
+  .hero__prompt {
+    font-size: 13px;
+    white-space: pre-wrap;
+    word-break: break-word;
   }
 }
+
+
 
