@@ -106,9 +106,9 @@ export const projects = [
 export const skills = {
   Languages: ['C', 'C++', 'JavaScript', 'Python', 'Java'],
   Backend: ['Node.js', 'Express.js', 'REST APIs', 'JWT Auth', 'Sequelize ORM', 'Prisma ORM'],
-  Frontend: ['React', 'Angular 21', 'React Native', 'HTML', 'CSS'],
+  Frontend: ['React', 'Angular', 'React Native', 'HTML', 'CSS'],
   Databases: ['PostgreSQL', 'MongoDB', 'MariaDB'],
-  Tools: ['Git', 'GitHub', 'Postman', 'VS Code', 'Docker (learning)'],
+  Tools: ['Git', 'GitHub', 'Postman', 'VS Code'],
 }
 
 export const experience = {
@@ -117,7 +117,7 @@ export const experience = {
   period: 'April 2026 — July 2026',
   description:
     'Worked on SmartCare, a SaaS hospital management platform. I fixed the authentication flows and connected all 5 user portals (Admin, Doctor, Reception, Pharmacy, Patient) from frontend to backend. I built the role-based access control and the entire consultation workflow: from booking the appointment and taking vitals, to writing structured prescriptions and managing pharmacy dispensing.',
-  stack: ['Angular 21', 'Node.js', 'Express.js', 'Sequelize ORM', 'MariaDB'],
+  stack: ['Angular', 'Node.js', 'Express.js', 'Sequelize ORM', 'MariaDB'],
 }
 
 export const education = {
@@ -125,5 +125,5 @@ export const education = {
   degree: 'B.Tech in Computer Science & Engineering (IoT), Minor in Robotics',
   location: 'Anand, Gujarat',
   period: '2023 — 2027',
-  cgpa: '9.14',
+  cgpa: '9.10',
 }
