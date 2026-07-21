@@ -139,8 +139,10 @@
   transition: border-color 0.2s ease;
 }
 
-.about__record:hover {
-  border-color: var(--accent);
+@media (hover: hover) and (pointer: fine) {
+  .about__record:hover {
+    border-color: var(--accent);
+  }
 }
 
 .about__record-id {
@@ -296,9 +298,11 @@
   background: var(--bg); /* Cell background */
 }
 
-.about__skills-row:hover .about__skills-cat {
-  background: var(--accent-bright);
-  color: var(--bg);
+@media (hover: hover) and (pointer: fine) {
+  .about__skills-row:hover .about__skills-cat {
+    background: var(--accent-bright);
+    color: var(--bg);
+  }
 }
 
 .about__skills-cat {

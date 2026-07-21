@@ -66,13 +66,15 @@
   color: var(--accent-bright);
 }
 
-.contact__cmd:hover {
-  background: var(--accent-bright);
-  color: var(--bg);
-}
-
-.contact__cmd:hover .contact__cmd-prompt {
-  color: var(--bg);
+@media (hover: hover) and (pointer: fine) {
+  .contact__cmd:hover {
+    background: rgba(107, 168, 149, 0.15);
+    border-color: var(--accent-bright);
+    color: var(--accent-bright);
+  }
+  .contact__cmd:hover .contact__cmd-prompt {
+    color: var(--accent-bright);
+  }
 }
 
 .contact__footer {

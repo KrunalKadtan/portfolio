@@ -4,10 +4,10 @@
   --bg: #0d0f12;
   --bg-raised: rgba(20, 23, 27, 0.6);
   --panel: rgba(26, 29, 33, 0.5);
-  --panel-border: #262a2f;
+  --panel-border: rgba(107, 168, 149, 0.15);
   --text: #e8e6e1;
-  --text-dim: #b3b0a7;
-  --text-faint: #5c5952;
+  --text-dim: #b0aca4;
+  --text-faint: #85827b;
   --accent: #4a7c6f;
   --accent-bright: #6ba895;
   --font-display: 'Space Grotesk', sans-serif;
@@ -28,6 +28,7 @@ html, body {
 
 html {
   scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
 }
 
 @media (prefers-reduced-motion: reduce) {

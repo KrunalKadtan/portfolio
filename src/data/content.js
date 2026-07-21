@@ -16,6 +16,19 @@ export const currentLog = [
 
 export const projects = [
   {
+    id: 'fintrack',
+    name: 'fintrack',
+    year: '2026',
+    period: 'June — Present',
+    tagline: 'Personal finance and group expense splitting platform',
+    description: 'Currently building. Expected launch: August 2026.',
+    highlights: [],
+    stack: ['React Native', 'Expo', 'Node.js', 'PostgreSQL', 'Prisma'],
+    github: null,
+    demo: null,
+    featured: true,
+  },
+  {
     id: 'assetflow',
     name: 'AssetFlow',
     year: '2026',

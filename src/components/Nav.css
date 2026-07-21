@@ -48,9 +48,11 @@
   text-decoration: none;
 }
 
-.nav__link:hover {
-  color: var(--bg);
-  background: var(--accent-bright);
+@media (hover: hover) and (pointer: fine) {
+  .nav__link:hover {
+    color: var(--bg);
+    background: var(--accent-bright);
+  }
 }
 
 @media (max-width: 768px) {
@@ -69,8 +71,8 @@
     font-size: 11px;
   }
   .nav__link {
-    padding: 6px 8px;
-    font-size: 11px;
+    padding: 12px 14px;
+    font-size: 13px;
   }
   .hide-on-mobile {
     display: none;

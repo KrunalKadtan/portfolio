@@ -125,13 +125,15 @@
   color: var(--accent-bright);
 }
 
-.hero__cmd-btn:hover {
-  background: var(--accent-bright);
-  color: var(--bg);
-}
-
-.hero__cmd-btn:hover .hero__cmd-prompt {
-  color: var(--bg);
+@media (hover: hover) and (pointer: fine) {
+  .hero__cmd-btn:hover {
+    background: rgba(107, 168, 149, 0.15);
+    border-color: var(--accent-bright);
+    color: var(--accent-bright);
+  }
+  .hero__cmd-btn:hover .hero__cmd-prompt {
+    color: var(--accent-bright);
+  }
 }
 
 .hero__log {
@@ -195,8 +197,10 @@
   transition: color 0.2s ease;
 }
 
-.hero__scroll:hover {
-  color: var(--accent-bright);
+@media (hover: hover) and (pointer: fine) {
+  .hero__scroll:hover {
+    color: var(--accent-bright);
+  }
 }
 
 @keyframes float {
