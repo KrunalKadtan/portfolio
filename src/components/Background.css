@@ -1,0 +1,31 @@
+.ambient-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.ambient-background__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.15;
+}
+
+.ambient-background__orb--1 {
+  top: -10%;
+  left: 20%;
+  width: 60vw;
+  height: 60vw;
+  background: var(--accent);
+}
+
+.ambient-background__orb--2 {
+  bottom: -20%;
+  right: -10%;
+  width: 50vw;
+  height: 50vw;
+  background: var(--accent-bright);
+}

@@ -1,0 +1,347 @@
+.about {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 100px clamp(20px, 5vw, 64px);
+  border-top: 1px solid var(--panel-border);
+}
+
+/* ==========================================================================
+   1. Manifesto / Header
+   ========================================================================== */
+.about__manifesto {
+  position: relative;
+  margin-bottom: 64px;
+}
+
+.about__sys-label {
+  position: absolute;
+  top: -32px;
+  left: -16px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-faint);
+  opacity: 0.5;
+  user-select: none;
+}
+
+.about__manifesto-content {
+  border-left: 2px solid var(--accent);
+  padding-left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.about__title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.text-accent {
+  color: var(--accent-bright);
+}
+
+.about__mission {
+  background: rgba(42, 42, 39, 0.3); /* surface-container equivalent */
+  border: 1px solid rgba(138, 147, 143, 0.1);
+  padding: 16px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-dim);
+  max-width: 800px;
+}
+
+.about__mission-label {
+  color: var(--accent-bright);
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.about__status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: var(--accent-bright);
+  font-size: 12px;
+}
+
+.about__status-led {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-bright);
+  animation: pulse-led 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-led {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* ==========================================================================
+   2. Grid Layout & Section Blocks
+   ========================================================================== */
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.about__section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.about__section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--panel-border);
+  padding-bottom: 8px;
+}
+
+.about__section-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.about__section-loc {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+/* ==========================================================================
+   3. Data Records (Experience)
+   ========================================================================== */
+.about__record-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.about__record {
+  position: relative;
+  background: var(--bg-raised);
+  border: 1px solid var(--panel-border);
+  padding: 20px;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.about__record:hover {
+  border-color: var(--accent);
+}
+
+.about__record-id {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-faint);
+}
+
+.about__record-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.about__record-row:last-child {
+  margin-bottom: 0;
+}
+
+.about__record-key {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent-bright);
+  width: 96px;
+  flex-shrink: 0;
+}
+
+.about__record-val {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+}
+
+.about__record-desc {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-dim);
+}
+
+.about__record-stack {
+  margin-top: 16px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.about__record-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  padding: 4px 8px;
+}
+
+/* ==========================================================================
+   4. Academic Block (Education)
+   ========================================================================== */
+.about__record--edu {
+  background: rgba(42, 42, 39, 0.1);
+  border: 2px solid rgba(64, 73, 70, 0.2);
+  padding: 24px;
+}
+
+.about__edu-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.about__edu-degree {
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--accent-bright);
+  margin-bottom: 4px;
+}
+
+.about__edu-school {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+}
+
+.about__edu-meta {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.about__edu-meta p {
+  color: var(--accent-bright);
+}
+
+.about__edu-status {
+  font-size: 10px;
+  color: var(--text-faint) !important;
+  margin-top: 4px;
+}
+
+.about__edu-details {
+  border-top: 1px solid var(--panel-border);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.about__edu-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.about__edu-led {
+  width: 6px;
+  height: 6px;
+}
+
+.about__edu-led--accent {
+  background-color: var(--accent-bright);
+}
+
+.about__edu-led--outline {
+  background-color: var(--panel-border);
+}
+
+/* ==========================================================================
+   5. Skills Matrix
+   ========================================================================== */
+.about__skills-section {
+  margin-top: 56px;
+}
+
+.about__skills-matrix {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px; /* Creates the strict 1px grid lines */
+  background: var(--panel-border); /* Grid line color */
+  border: 1px solid var(--panel-border);
+}
+
+.about__skills-row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  background: var(--bg); /* Cell background */
+}
+
+.about__skills-row:hover .about__skills-cat {
+  background: var(--accent-bright);
+  color: var(--bg);
+}
+
+.about__skills-cat {
+  padding: 16px;
+  border-right: 1px solid var(--panel-border);
+  background: var(--bg-raised);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-bright);
+  transition: background 0.2s ease, color 0.2s ease;
+  display: flex;
+  align-items: center;
+}
+
+.about__skills-items {
+  padding: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 768px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .about__skills-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .about__skills-cat {
+    border-right: none;
+    border-bottom: 1px solid var(--panel-border);
+    padding: 12px 16px;
+  }
+
+  .about__skills-items {
+    padding: 12px 16px;
+  }
+}
