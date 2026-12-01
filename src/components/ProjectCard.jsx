@@ -87,18 +87,20 @@ export default function ProjectCard({ p }) {
           </div>
 
           {/* Links row */}
-          <div className="project-card__links" onClick={(e) => e.stopPropagation()}>
-            {p.github && (
-              <a href={p.github} target="_blank" rel="noreferrer" className="project-card__link">
-                <GithubIcon size={14} /> GITHUB
-              </a>
-            )}
-            {p.demo && (
-              <a href={p.demo} target="_blank" rel="noreferrer" className="project-card__link project-card__link--demo">
-                <ExternalLink size={14} /> LIVE DEMO
-              </a>
-            )}
-          </div>
+          {(p.github || p.demo) && (
+            <div className="project-card__links" onClick={(e) => e.stopPropagation()}>
+              {p.github && (
+                <a href={p.github} target="_blank" rel="noreferrer" className="project-card__link">
+                  <GithubIcon size={14} /> GITHUB
+                </a>
+              )}
+              {p.demo && (
+                <a href={p.demo} target="_blank" rel="noreferrer" className="project-card__link project-card__link--demo">
+                  <ExternalLink size={14} /> LIVE DEMO
+                </a>
+              )}
+            </div>
+          )}
         </div>
 
       </div>

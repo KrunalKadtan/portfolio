@@ -9,21 +9,26 @@ export const profile = {
 }
 
 export const currentLog = [
-  { type: 'build', text: 'fintrack — personal finance + group splits, shipping to Railway' },
+  { type: 'build', text: 'fintrack — personal finance + group splits deployed on Render & Neon with automated APK CI/CD' },
   { type: 'learn', text: 'DSA in C++ — rebuilding core data structures from scratch to actually understand how they work' },
-  { type: 'workflow', text: 'Using AI (Claude, Antigravity) to build faster, but making sure I can still engineer the whole system without it' },
+  { type: 'workflow', text: 'Using AI (Claude, Antigravity) to build faster, while owning system design, security, and debugging' },
 ]
 
 export const projects = [
   {
     id: 'fintrack',
-    name: 'fintrack',
+    name: 'FinTrack',
     year: '2026',
     period: 'June — Present',
-    tagline: 'Personal finance and group expense splitting platform',
-    description: 'Currently building. Expected launch: August 2026.',
-    highlights: [],
-    stack: ['React Native', 'Expo', 'Node.js', 'PostgreSQL', 'Prisma'],
+    tagline: 'Personal finance and group expense-splitting mobile platform',
+    description:
+      'Built a full-stack mobile finance app across 14 relational Prisma models (accounts, budgets, transactions, group splits, settlements, and notifications) backed by Neon PostgreSQL and deployed on Render.',
+    highlights: [
+      'Implemented JWT authentication with refresh-token rotation, grace-window concurrency handling, and scheduled stale-token cleanup.',
+      'Hardened Express APIs with bcryptjs hashing, expo-secure-store, Helmet, rate limiting, and Zod schema validation.',
+      'Engineered an automated GitHub Actions CI/CD pipeline to build signed release Android APKs (arm64-v8a) and a custom in-app OTA APK updater with cached release polling.',
+    ],
+    stack: ['React Native', 'Expo', 'Node.js', 'Express', 'PostgreSQL', 'Prisma', 'Zod'],
     github: null,
     demo: null,
     featured: true,
@@ -35,11 +40,11 @@ export const projects = [
     period: 'Aug',
     tagline: 'Asset & resource management system',
     description:
-      'Built an ERP for the Odoo Hackathon 2026 (Virtual Round) in a single 8-hour sprint using Antigravity AI. Out of 3 problem statements, I chose this one because the core challenge was figuring out how to prevent double-booking at the database level, rather than just relying on application logic.',
+      'Built an ERP for the Odoo Hackathon 2026 (Virtual Round) in a single 8-hour sprint. Out of 3 problem statements, I chose this one because the core challenge was preventing resource double-booking at the database level rather than relying only on application logic.',
     highlights: [
-      'Used PostgreSQL GIST exclusion constraints to physically block double-bookings at the database level.',
-      'Built role-based access control directly into the Express and Prisma backend.',
-      'Built the frontend in React using Zustand for state management and custom slide-over navigation.',
+      'Used PostgreSQL GIST exclusion constraints to mathematically block double-bookings at the database level.',
+      'Built strict role-based access control directly into the Express and Prisma backend.',
+      'Developed a component-driven React UI using Vite, Zustand, and custom slide-over navigation.',
     ],
     stack: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Prisma', 'Tailwind CSS', 'JWT'],
     github: 'https://github.com/KrunalKadtan/Odoo-Hackathon---2026',
@@ -47,54 +52,35 @@ export const projects = [
     featured: true,
   },
   {
-    id: 'echowalker',
-    name: 'EchoWalker',
+    id: 'neighborhood-watch',
+    name: 'Neighborhood Watch Alert',
     year: '2026',
-    period: 'Jan — Mar',
-    tagline: 'A maze game with zero visual output — navigated entirely through 3D spatial audio',
-    image: 'echowalker.png',
+    period: 'Oct',
+    tagline: 'Cross-platform safety reporting app backed by a 3-tier AWS architecture',
     description:
-      'A browser maze game with no graphics. You navigate purely using 3D spatial audio. I built this to challenge myself with procedural generation and to see what an audio-only interface would actually take to build.',
+      'Built a Flutter mobile client and Express.js REST API for logging, filtering, and tracking neighborhood incidents — designed for zero-code switching between local SQLite and production AWS RDS MySQL.',
     highlights: [
-      'Used the Web Audio API (PannerNode) to create directional 3D sound.',
-      'Wrote a custom raycasting engine for sonar echolocation, calculating echo delay based on distance.',
-      'Generated the mazes procedurally with recursive backtracking, and used BFS pathfinding for the monster AI.',
+      'Architected a 3-tier AWS backend behind an Application Load Balancer (/api/health target checks), Amazon EC2 launch templates with systemd, and private RDS MySQL 8.0 isolated via VPC Security Groups.',
+      'Integrated AWS Secrets Manager for runtime database credential retrieval with automatic local SQLite fallback.',
+      'Implemented JWT authentication and resilient HTTP 502 ALB gateway error interception in the Flutter Provider client.',
     ],
-    stack: ['JavaScript', 'Web Audio API'],
-    github: 'https://github.com/KrunalKadtan/echowalker',
-    demo: 'https://krunalkadtan.github.io/EchoWalker/',
-    featured: true,
-  },
-  {
-    id: 'banking-system',
-    name: 'Banking Transaction System',
-    year: '2026',
-    period: 'Feb — Mar',
-    tagline: 'Backend REST API for core banking operations',
-    description:
-      'I built this to actually understand authentication and how to model financial data correctly. It handles user registration, login, and transactions with a strict schema.',
-    highlights: [
-      'Handled authentication using JWTs stored in HTTP-only cookies.',
-      'Wrote strict Mongoose schemas with field-level validation to prevent bad data.',
-      'Secured protected API routes using custom Express middleware.',
-    ],
-    stack: ['Node.js', 'Express.js', 'MongoDB', 'JWT'],
-    github: 'https://github.com/KrunalKadtan/Banking-Transaction-System',
+    stack: ['Flutter', 'Dart', 'Node.js', 'Express', 'AWS (EC2, ALB, RDS, Secrets Manager)', 'MySQL'],
+    github: null,
     demo: null,
-    featured: false,
+    featured: true,
   },
   {
     id: 'chess',
     name: 'Chess Game',
     year: '2024',
     period: 'Jan',
-    tagline: 'Two-player terminal chess built from scratch',
+    tagline: 'Two-player terminal chess engine built in pure C',
     description:
-      'I built this entirely on my own, without tutorials, to prove I could handle complex state management in C. It is the project I am most proud of because I can defend every single line of code.',
+      'Built a 1,150+ line terminal chess engine independently without tutorials to master modular state management and rule validation in C.',
     highlights: [
-      'Wrote full move validation for every piece, including checking if paths are blocked.',
-      'Implemented check and checkmate detection algorithms.',
-      'Built a dynamic terminal UI that updates the board after every turn.',
+      'Implemented algebraic coordinate mapping (A–H, 1–8), dynamic ASCII board rendering, and sanitized turn-based input handling.',
+      'Wrote full move and path-blocking validation across all piece types, preventing illegal jumps and friendly captures.',
+      'Engineered real-time Check and Checkmate detection across horizontal, vertical, diagonal, knight, and pawn attack vectors.',
     ],
     stack: ['C'],
     github: 'https://github.com/KrunalKadtan/Chess',
@@ -104,20 +90,21 @@ export const projects = [
 ]
 
 export const skills = {
-  Languages: ['C', 'C++', 'JavaScript', 'Python', 'Java'],
-  Backend: ['Node.js', 'Express.js', 'REST APIs', 'JWT Auth', 'Sequelize ORM', 'Prisma ORM'],
-  Frontend: ['React', 'Angular', 'React Native', 'HTML', 'CSS'],
-  Databases: ['PostgreSQL', 'MongoDB', 'MariaDB'],
-  Tools: ['Git', 'GitHub', 'Postman', 'VS Code'],
+  Languages: ['JavaScript', 'TypeScript', 'C', 'C++', 'Python', 'Dart', 'SQL'],
+  Backend: ['Node.js', 'Express.js', 'REST APIs', 'JWT Auth', 'Prisma ORM', 'Sequelize ORM', 'Zod'],
+  'Frontend & Mobile': ['React', 'Angular 21', 'React Native', 'Expo', 'Flutter', 'Tailwind CSS', 'Zustand'],
+  Databases: ['PostgreSQL', 'MySQL', 'MariaDB', 'MongoDB', 'SQLite'],
+  'Cloud & DevOps': ['AWS (EC2, ALB, RDS, Secrets Manager, VPC, IAM)', 'GitHub Actions', 'Docker', 'Render'],
+  Tools: ['Git', 'GitHub', 'Postman', "Google's Antigravity", 'VS Code'],
 }
 
 export const experience = {
-  role: 'Software Developer Intern',
+  role: 'Full Stack Developer Intern',
   company: 'AverIQA Solutions',
   period: 'April 2026 — July 2026',
   description:
-    'Worked on SmartCare, a SaaS hospital management platform. I fixed the authentication flows and connected all 5 user portals (Admin, Doctor, Reception, Pharmacy, Patient) from frontend to backend. I built the role-based access control and the entire consultation workflow: from booking the appointment and taking vitals, to writing structured prescriptions and managing pharmacy dispensing.',
-  stack: ['Angular', 'Node.js', 'Express.js', 'Sequelize ORM', 'MariaDB'],
+    'Developed SmartCare, a multi-tenant SaaS hospital management platform. Designed authentication and wired all 5 role portals (Clinic Admin, Doctor, Reception, Pharmacy, Patient) end-to-end with owner-only clinic control, scoped admin delegation, cross-clinic doctor scheduling, and the complete consultation-to-pharmacy partial fulfillment workflow.',
+  stack: ['Angular 21', 'Node.js', 'Express.js', 'Sequelize ORM', 'MariaDB'],
 }
 
 export const education = {
